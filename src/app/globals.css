@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #E8F4FF;
+  --cockpit-bg: #101827;
+  --cockpit-panel: #0b1120;
+  --cockpit-border: #1e293b;
+  --cyan-primary: #35E0F2;
+  --blue-secondary: #397BFF;
+  --green-success: #35F2B0;
+  --amber-warning: #FFB547;
+  --red-critical: #FF4D67;
+  --text-muted: #8EA8C1;
+
+  --font-space-grotesk: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-rajdhani: 'Rajdhani', monospace, sans-serif;
+  --font-jetbrains: 'JetBrains Mono', monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* Sci-Fi HUD Scanlines & Grid overlays */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+.cockpit-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(53, 224, 242, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(53, 224, 242, 0.05) 1px, transparent 1px);
+}
+
+.hud-panel {
+  background: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(53, 224, 242, 0.25);
+  box-shadow: 0 0 25px rgba(53, 224, 242, 0.08), inset 0 0 15px rgba(53, 224, 242, 0.03);
+}
+
+.hud-panel-active {
+  border-color: rgba(53, 224, 242, 0.7);
+  box-shadow: 0 0 35px rgba(53, 224, 242, 0.2), inset 0 0 20px rgba(53, 224, 242, 0.08);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px rgba(53, 224, 242, 0.6), 0 0 20px rgba(53, 224, 242, 0.3);
+}
+
+.glow-amber {
+  text-shadow: 0 0 10px rgba(255, 181, 71, 0.6), 0 0 20px rgba(255, 181, 71, 0.3);
+}
+
+.glow-green {
+  text-shadow: 0 0 10px rgba(53, 242, 176, 0.6), 0 0 20px rgba(53, 242, 176, 0.3);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px rgba(255, 77, 103, 0.6), 0 0 20px rgba(255, 77, 103, 0.3);
+}
+
+.hud-clip-corner {
+  clip-path: polygon(
+    0 12px, 
+    12px 0, 
+    calc(100% - 12px) 0, 
+    100% 12px, 
+    100% calc(100% - 12px), 
+    calc(100% - 12px) 100%, 
+    12px 100%, 
+    0 calc(100% - 12px)
+  );
+}
+
+.hud-clip-tab {
+  clip-path: polygon(
+    0 0, 
+    calc(100% - 14px) 0, 
+    100% 14px, 
+    100% 100%, 
+    0 100%
+  );
+}
+
+/* Custom Scrollbars for Sci-Fi panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(53, 224, 242, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(53, 224, 242, 0.6);
+}
+
+/* Radar Sweep Animation */
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Telemetry blip pulse */
+@keyframes hud-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.1);
+  }
+}
+
+.animate-hud-pulse {
+  animation: hud-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Terminal Cursor Blink */
+@keyframes terminal-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: terminal-cursor 1s steps(2, start) infinite;
+}
